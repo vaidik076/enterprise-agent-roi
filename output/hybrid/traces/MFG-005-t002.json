@@ -1,0 +1,117 @@
+{
+  "task_id": "MFG-005-t002",
+  "trace": {
+    "task_id": "MFG-005-t002",
+    "resolved": true,
+    "retries": 2,
+    "token_usage": 487295,
+    "latency_seconds": 547.3,
+    "human_intervention": true,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "MFG-005-t002:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 67.0,
+    "retry_penalty": 70.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 52.0,
+    "overall_score": 51.2,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "MFG-005-t002",
+    "ai_cost_per_execution_usd": 4.87295,
+    "annual_ai_cost_usd": 11534.27,
+    "annual_human_cost_avoided_usd": 118350.0,
+    "annual_operating_cost_usd": 31746.0,
+    "implementation_cost_usd": 128452.0,
+    "net_annual_benefit_usd": 75069.73,
+    "roi_percent": 58.44,
+    "payback_months": 20.53,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2367.0,
+      "implementation_cost": 128452.0,
+      "annual_operating_cost": 31746.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 2,
+      "token_usage": 487295,
+      "latency_seconds": 547.3,
+      "human_intervention": true
+    }
+  },
+  "rca": {
+    "task_id": "MFG-005-t002",
+    "root_cause": "high_token_consumption",
+    "confidence": 60.0,
+    "evidence": [
+      "trace.human_intervention == True",
+      "trace.token_usage == 487295 >= 100000"
+    ],
+    "details": {
+      "reasons": [
+        "human_intervention",
+        "high_token_consumption"
+      ],
+      "overall_score": 51.2
+    }
+  },
+  "owner": {
+    "mapped_name": "high_token_consumption",
+    "owner": "FinOps",
+    "contact": "finops@example.com",
+    "priority": "Medium",
+    "rationale": "High token usage impacts cost; FinOps should optimize model choices and pricing."
+  },
+  "recommendation": {
+    "text": "Optimize model usage: reduce token usage by prompt engineering, lower-cost models, or caching. Owner: FinOps.",
+    "priority": "Medium",
+    "expected_impact": "Medium \u2014 cost savings may be noticeable on scale.",
+    "estimated_effort_hours": 8,
+    "confidence": 60.0
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "task_id": "CSP-001-t006",
+  "trace": {
+    "task_id": "CSP-001-t006",
+    "resolved": true,
+    "retries": 2,
+    "token_usage": 78561,
+    "latency_seconds": 1204.2,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "CSP-001-t006:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 79.0,
+    "retry_penalty": 70.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 96.0,
+    "overall_score": 64.8,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "CSP-001-t006",
+    "ai_cost_per_execution_usd": 0.78561,
+    "annual_ai_cost_usd": 1839.11,
+    "annual_human_cost_avoided_usd": 117050.0,
+    "annual_operating_cost_usd": 16071.0,
+    "implementation_cost_usd": 78074.0,
+    "net_annual_benefit_usd": 99139.89,
+    "roi_percent": 126.98,
+    "payback_months": 9.45,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2341.0,
+      "implementation_cost": 78074.0,
+      "annual_operating_cost": 16071.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 2,
+      "token_usage": 78561,
+      "latency_seconds": 1204.2,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "CSP-001-t006",
+    "root_cause": "high_latency",
+    "confidence": 40.0,
+    "evidence": [
+      "trace.latency_seconds == 1204.2 >= 900.0"
+    ],
+    "details": {
+      "reasons": [
+        "high_latency"
+      ],
+      "overall_score": 64.8
+    }
+  },
+  "owner": {
+    "mapped_name": "high_latency",
+    "owner": "Platform Engineering",
+    "contact": "platform-eng@example.com",
+    "priority": "Medium",
+    "rationale": "Platform performance issues; investigate infra or network bottlenecks."
+  },
+  "recommendation": {
+    "text": "Investigate platform and infra latency; profile long-running steps and consider async or batch processing. Owner: Platform Engineering.",
+    "priority": "Medium",
+    "expected_impact": "Medium \u2014 improved responsiveness and potential cost reductions.",
+    "estimated_effort_hours": 10,
+    "confidence": 40.0
+  }
+}

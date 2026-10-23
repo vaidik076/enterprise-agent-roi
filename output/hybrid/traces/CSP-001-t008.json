@@ -1,0 +1,110 @@
+{
+  "task_id": "CSP-001-t008",
+  "trace": {
+    "task_id": "CSP-001-t008",
+    "resolved": false,
+    "retries": 2,
+    "token_usage": 115685,
+    "latency_seconds": 537.4,
+    "human_intervention": true,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      }
+    ],
+    "raw_evidence_refs": [
+      "CSP-001-t008:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 12.0,
+    "retry_penalty": 70.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 52.0,
+    "overall_score": 29.2,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "CSP-001-t008",
+    "ai_cost_per_execution_usd": 1.15685,
+    "annual_ai_cost_usd": 2708.19,
+    "annual_human_cost_avoided_usd": 0.0,
+    "annual_operating_cost_usd": 16071.0,
+    "implementation_cost_usd": 78074.0,
+    "net_annual_benefit_usd": -18779.19,
+    "roi_percent": -24.05,
+    "payback_months": null,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2341.0,
+      "implementation_cost": 78074.0,
+      "annual_operating_cost": 16071.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": false,
+      "retries": 2,
+      "token_usage": 115685,
+      "latency_seconds": 537.4,
+      "human_intervention": true
+    }
+  },
+  "rca": {
+    "task_id": "CSP-001-t008",
+    "root_cause": "high_token_consumption",
+    "confidence": 90.0,
+    "evidence": [
+      "trace.human_intervention == True",
+      "trace.token_usage == 115685 >= 100000",
+      "overall_score == 29.2 < 50.0"
+    ],
+    "details": {
+      "reasons": [
+        "human_intervention",
+        "high_token_consumption",
+        "low_overall_performance"
+      ],
+      "overall_score": 29.2
+    }
+  },
+  "owner": {
+    "mapped_name": "high_token_consumption",
+    "owner": "FinOps",
+    "contact": "finops@example.com",
+    "priority": "Medium",
+    "rationale": "High token usage impacts cost; FinOps should optimize model choices and pricing."
+  },
+  "recommendation": {
+    "text": "Optimize model usage: reduce token usage by prompt engineering, lower-cost models, or caching. Owner: FinOps.",
+    "priority": "High",
+    "expected_impact": "High impact on cost if resolved.",
+    "estimated_effort_hours": 8,
+    "confidence": 90.0
+  }
+}

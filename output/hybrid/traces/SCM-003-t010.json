@@ -1,0 +1,105 @@
+{
+  "task_id": "SCM-003-t010",
+  "trace": {
+    "task_id": "SCM-003-t010",
+    "resolved": false,
+    "retries": 1,
+    "token_usage": 75394,
+    "latency_seconds": 471.1,
+    "human_intervention": true,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      }
+    ],
+    "raw_evidence_refs": [
+      "SCM-003-t010:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 20.0,
+    "retry_penalty": 85.0,
+    "cost_efficiency": 1.05,
+    "human_effort": 56.0,
+    "overall_score": 36.41,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "SCM-003-t010",
+    "ai_cost_per_execution_usd": 0.75394,
+    "annual_ai_cost_usd": 1627.0,
+    "annual_human_cost_avoided_usd": 0.0,
+    "annual_operating_cost_usd": 36442.0,
+    "implementation_cost_usd": 159579.0,
+    "net_annual_benefit_usd": -38069.0,
+    "roi_percent": -23.86,
+    "payback_months": null,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2158.0,
+      "implementation_cost": 159579.0,
+      "annual_operating_cost": 36442.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": false,
+      "retries": 1,
+      "token_usage": 75394,
+      "latency_seconds": 471.1,
+      "human_intervention": true
+    }
+  },
+  "rca": {
+    "task_id": "SCM-003-t010",
+    "root_cause": "human_intervention",
+    "confidence": 70.0,
+    "evidence": [
+      "trace.human_intervention == True",
+      "overall_score == 36.41 < 50.0"
+    ],
+    "details": {
+      "reasons": [
+        "human_intervention",
+        "low_overall_performance"
+      ],
+      "overall_score": 36.41
+    }
+  },
+  "owner": {
+    "mapped_name": "human_intervention",
+    "owner": "Dev Team",
+    "contact": "dev-team@example.com",
+    "priority": "Medium",
+    "rationale": "Human-in-the-loop suggests feature or workflow gaps for the owning repo team."
+  },
+  "recommendation": {
+    "text": "Reduce manual steps: automate approvals or implement guardrails to lower human intervention. Owner: Dev Team.",
+    "priority": "High",
+    "expected_impact": "High impact on cost if resolved.",
+    "estimated_effort_hours": 24,
+    "confidence": 70.0
+  }
+}

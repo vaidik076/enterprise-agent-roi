@@ -1,0 +1,105 @@
+{
+  "task_id": "HR-001-t010",
+  "trace": {
+    "task_id": "HR-001-t010",
+    "resolved": false,
+    "retries": 0,
+    "token_usage": 36978,
+    "latency_seconds": 206.2,
+    "human_intervention": true,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "HR-001-t010:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 28.0,
+    "retry_penalty": 100.0,
+    "cost_efficiency": 52.71,
+    "human_effort": 60.0,
+    "overall_score": 53.74,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "HR-001-t010",
+    "ai_cost_per_execution_usd": 0.36978,
+    "annual_ai_cost_usd": 813.89,
+    "annual_human_cost_avoided_usd": 0.0,
+    "annual_operating_cost_usd": 23655.0,
+    "implementation_cost_usd": 134587.0,
+    "net_annual_benefit_usd": -24468.89,
+    "roi_percent": -18.18,
+    "payback_months": null,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2201.0,
+      "implementation_cost": 134587.0,
+      "annual_operating_cost": 23655.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": false,
+      "retries": 0,
+      "token_usage": 36978,
+      "latency_seconds": 206.2,
+      "human_intervention": true
+    }
+  },
+  "rca": {
+    "task_id": "HR-001-t010",
+    "root_cause": "test_failure_loop",
+    "confidence": 60.0,
+    "evidence": [
+      "trace.human_intervention == True",
+      "unresolved and test tool calls present"
+    ],
+    "details": {
+      "reasons": [
+        "human_intervention",
+        "test_failure_loop"
+      ],
+      "overall_score": 53.74
+    }
+  },
+  "owner": {
+    "mapped_name": "test_failure_loop",
+    "owner": "QA Engineering",
+    "contact": "qa-team@example.com",
+    "priority": "High",
+    "rationale": "Tests failing repeatedly require QA investigation and flaky test fixes."
+  },
+  "recommendation": {
+    "text": "Fix failing tests and/or flakiness causing repeated failures; run tests in CI and add assertions or stabilize test fixtures. Owner: QA Engineering.",
+    "priority": "High",
+    "expected_impact": "High \u2014 fixing tests will likely convert failures to passes and improve ROI significantly.",
+    "estimated_effort_hours": 16,
+    "confidence": 60.0
+  }
+}

@@ -32,6 +32,8 @@ DOMAIN_PREFIX = {
     "Sales": "SAL",
     "Marketing": "MKT",
     "IT": "IT",
+    "IT Operations": "ITO",
+    "Pharmaceutical": "PHA",
     "Legal": "LEG",
     "Healthcare": "HLT",
     "Manufacturing": "MFG",

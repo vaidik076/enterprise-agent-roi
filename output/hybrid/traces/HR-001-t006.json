@@ -1,0 +1,113 @@
+{
+  "task_id": "HR-001-t006",
+  "trace": {
+    "task_id": "HR-001-t006",
+    "resolved": true,
+    "retries": 2,
+    "token_usage": 44239,
+    "latency_seconds": 897.7,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "HR-001-t006:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 79.0,
+    "retry_penalty": 70.0,
+    "cost_efficiency": 10.88,
+    "human_effort": 96.0,
+    "overall_score": 66.98,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "HR-001-t006",
+    "ai_cost_per_execution_usd": 0.44239,
+    "annual_ai_cost_usd": 973.7,
+    "annual_human_cost_avoided_usd": 110050.0,
+    "annual_operating_cost_usd": 23655.0,
+    "implementation_cost_usd": 134587.0,
+    "net_annual_benefit_usd": 85421.3,
+    "roi_percent": 63.47,
+    "payback_months": 18.91,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2201.0,
+      "implementation_cost": 134587.0,
+      "annual_operating_cost": 23655.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 2,
+      "token_usage": 44239,
+      "latency_seconds": 897.7,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "HR-001-t006",
+    "root_cause": "success-with-warnings",
+    "confidence": 40.0,
+    "evidence": [
+      "resolved but with warnings (retries/token/latency)"
+    ],
+    "details": {
+      "reasons": [],
+      "overall_score": 66.98
+    }
+  },
+  "owner": {
+    "mapped_name": "success-with-warnings",
+    "owner": "Platform Engineering",
+    "contact": "platform-eng@example.com",
+    "priority": "Medium",
+    "rationale": "Default owner for unmapped issues."
+  },
+  "recommendation": {
+    "text": "Investigate root cause 'success-with-warnings'. Owner: Platform Engineering.",
+    "priority": "Medium",
+    "expected_impact": "Unknown \u2014 investigation required.",
+    "estimated_effort_hours": 8,
+    "confidence": 40.0
+  }
+}

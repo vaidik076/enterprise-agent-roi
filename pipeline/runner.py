@@ -23,30 +23,30 @@ from ownership.ownership_map import map_root_cause_to_owner
 from recommendation.recommender import generate_recommendation
 
 
-def process_trace(trace: Trace, assumptions: Optional[Dict[str, Any]] = None, scoring_config: Optional[Dict[str, Any]] = None, write_path: Optional[str] = None) -> Dict[str, Any]:
+def process_trace(trace: Trace, assumptions: Optional[Dict[str, Any]] = None, scoring_config: Optional[Dict[str, Any]] = None, write_path: Optional[str] = None, rca_config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     scores = score_trace(trace, scoring_config)
     roi = calculate_roi_from_trace(trace, assumptions)
 
     # Root cause analysis and ownership mapping
     try:
-        rca = analyze_trace_rca(trace, scores)
+        rca = analyze_trace_rca(trace, scores, rca_config)
     except Exception as e:
         rca = {"task_id": trace.task_id, "root_cause": "rca_error", "confidence": 0.0, "evidence": [str(e)], "details": {}}
 
     try:
-        owner = map_root_cause_to_owner(rca.get("root_cause"), trace=trace.dict())
+        owner = map_root_cause_to_owner(rca.get("root_cause"), trace=trace.model_dump())
     except Exception:
         owner = {"mapped_name": rca.get("root_cause"), "owner": "Platform Engineering", "contact": "platform-eng@example.com", "priority": "Medium", "rationale": "Ownership lookup failed"}
 
     # Recommendation generation
     try:
-        recommendation = generate_recommendation(rca, owner, trace.dict(), scores, roi)
+        recommendation = generate_recommendation(rca, owner, trace.model_dump(), scores, roi)
     except Exception as e:
         recommendation = {"text": f"Recommendation generation failed: {e}", "priority": "Low", "expected_impact": "Unknown", "estimated_effort_hours": None}
 
     record = {
         "task_id": trace.task_id,
-        "trace": trace.dict(),
+        "trace": trace.model_dump(),
         "scores": scores,
         "roi": roi,
         "rca": rca,
@@ -63,9 +63,9 @@ def process_trace(trace: Trace, assumptions: Optional[Dict[str, Any]] = None, sc
     return record
 
 
-def process_traces(traces: List[Trace], assumptions: Optional[Dict[str, Any]] = None, scoring_config: Optional[Dict[str, Any]] = None, write_path: Optional[str] = None) -> List[Dict[str, Any]]:
+def process_traces(traces: List[Trace], assumptions: Optional[Dict[str, Any]] = None, scoring_config: Optional[Dict[str, Any]] = None, write_path: Optional[str] = None, rca_config: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     results: List[Dict[str, Any]] = []
     for tr in traces:
-        rec = process_trace(tr, assumptions=assumptions, scoring_config=scoring_config, write_path=write_path)
+        rec = process_trace(tr, assumptions=assumptions, scoring_config=scoring_config, write_path=write_path, rca_config=rca_config)
         results.append(rec)
     return results

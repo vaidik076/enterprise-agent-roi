@@ -1,0 +1,65 @@
+{
+  "n": 60,
+  "accuracy": 0.467,
+  "baseline_accuracy_always_majority": 0.6,
+  "precision_accept": 0.6,
+  "recall_accept": 0.333,
+  "confusion": {
+    "true_accept": 12,
+    "false_accept": 8,
+    "false_reject": 24,
+    "true_reject": 16
+  },
+  "mean_score_when_human_accepted": 58.67,
+  "mean_score_when_human_rejected": 55.25,
+  "auc": 0.572,
+  "per_agent": [
+    {
+      "agent": "Claude_Code",
+      "n": 10,
+      "mean_judge_score": 70.0,
+      "judge_accept_rate": 0.7,
+      "human_accept_rate": 0.8
+    },
+    {
+      "agent": "Copilot",
+      "n": 10,
+      "mean_judge_score": 73.7,
+      "judge_accept_rate": 0.6,
+      "human_accept_rate": 0.8
+    },
+    {
+      "agent": "Cursor",
+      "n": 10,
+      "mean_judge_score": 48.3,
+      "judge_accept_rate": 0.2,
+      "human_accept_rate": 0.4
+    },
+    {
+      "agent": "Devin",
+      "n": 10,
+      "mean_judge_score": 63.4,
+      "judge_accept_rate": 0.4,
+      "human_accept_rate": 0.4
+    },
+    {
+      "agent": "Google_Jules",
+      "n": 10,
+      "mean_judge_score": 35.5,
+      "judge_accept_rate": 0.0,
+      "human_accept_rate": 0.5
+    },
+    {
+      "agent": "OpenAI_Codex",
+      "n": 10,
+      "mean_judge_score": 52.9,
+      "judge_accept_rate": 0.1,
+      "human_accept_rate": 0.7
+    }
+  ],
+  "backend": "openai_compatible",
+  "model": "openai/gpt-oss-20b",
+  "n_reviewed": 60,
+  "n_fallback": 0,
+  "caveat": "The judge saw only each pull request's title and description (no code, tests or reviews), so it can only judge how well the change is explained."
+}

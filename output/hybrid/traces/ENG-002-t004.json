@@ -1,0 +1,101 @@
+{
+  "task_id": "ENG-002-t004",
+  "trace": {
+    "task_id": "ENG-002-t004",
+    "resolved": true,
+    "retries": 0,
+    "token_usage": 66863,
+    "latency_seconds": 478.0,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "ENG-002-t004:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 95.0,
+    "retry_penalty": 100.0,
+    "cost_efficiency": 9.24,
+    "human_effort": 100.0,
+    "overall_score": 79.85,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "ENG-002-t004",
+    "ai_cost_per_execution_usd": 0.66863,
+    "annual_ai_cost_usd": 1854.78,
+    "annual_human_cost_avoided_usd": 138700.0,
+    "annual_operating_cost_usd": 79733.0,
+    "implementation_cost_usd": 234592.0,
+    "net_annual_benefit_usd": 57112.22,
+    "roi_percent": 24.35,
+    "payback_months": 49.29,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2774.0,
+      "implementation_cost": 234592.0,
+      "annual_operating_cost": 79733.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 0,
+      "token_usage": 66863,
+      "latency_seconds": 478.0,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "ENG-002-t004",
+    "root_cause": "success",
+    "confidence": 40.0,
+    "evidence": [
+      "resolved == True and retries == 0"
+    ],
+    "details": {
+      "reasons": [],
+      "overall_score": 79.85
+    }
+  },
+  "owner": {
+    "mapped_name": "success",
+    "owner": "N/A",
+    "contact": "",
+    "priority": "Low",
+    "rationale": "No owner needed \u2014 task succeeded."
+  },
+  "recommendation": {
+    "text": "No action required \u2014 task succeeded. Consider automating this success path further. Owner: N/A.",
+    "priority": "Low",
+    "expected_impact": "Low \u2014 maintain operations.",
+    "estimated_effort_hours": 2,
+    "confidence": 40.0
+  }
+}

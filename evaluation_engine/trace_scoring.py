@@ -9,6 +9,7 @@ Design principles:
 - Configurable weights and normalization constants
 - Conservative defaults suitable for a demo
 """
+import copy
 from typing import Dict, Any
 
 from models.trace import Trace
@@ -23,8 +24,10 @@ DEFAULT_CONFIG = {
     },
     # Normalization factors used to convert raw metrics into 0-100 scales
     "norm": {
-        "tokens_per_point": 1000,  # every 1k tokens reduces cost score
-        "latency_seconds_per_point": 60.0,  # each minute reduces cost score
+        "tokens_per_point": 1000,  # token unit used for cost scoring (1k tokens)
+        "latency_seconds_per_point": 60.0,  # latency unit used for cost scoring (1 minute)
+        "token_penalty_per_unit": 8.0,  # points lost per 1k tokens
+        "latency_penalty_per_unit": 3.0,  # points lost per minute of latency
         "retry_penalty_per_retry": 15,  # penalty points per retry for retry_penalty
     },
 }
@@ -35,14 +38,16 @@ def clamp_0_100(x: float) -> float:
 
 
 def score_trace(trace: Trace, config: Dict[str, Any] = None) -> Dict[str, Any]:
-    cfg = DEFAULT_CONFIG.copy()
+    # Deep copy so per-call overrides never leak into DEFAULT_CONFIG
+    cfg = copy.deepcopy(DEFAULT_CONFIG)
     if config:
-        # shallow merge
-        cfg.update({k: v for k, v in config.items() if v is not None})
-        if "weights" in config:
-            cfg["weights"].update(config["weights"])
-        if "norm" in config:
-            cfg["norm"].update(config["norm"])
+        for key, value in config.items():
+            if value is None:
+                continue
+            if key in ("weights", "norm") and isinstance(value, dict):
+                cfg[key].update(value)
+            else:
+                cfg[key] = value
 
     weights = cfg["weights"]
     norm = cfg["norm"]
@@ -63,8 +68,8 @@ def score_trace(trace: Trace, config: Dict[str, Any] = None) -> Dict[str, Any]:
     retry_score = clamp_0_100(max(0.0, 100.0 - trace.retries * float(norm["retry_penalty_per_retry"])))
 
     # Cost efficiency: lower token usage and shorter latency -> higher score
-    token_factor = (trace.token_usage / float(max(1, norm["tokens_per_point"]))) * 5.0
-    latency_factor = (trace.latency_seconds / float(max(1.0, norm["latency_seconds_per_point"]))) * 2.0
+    token_factor = (trace.token_usage / float(max(1, norm["tokens_per_point"]))) * float(norm["token_penalty_per_unit"])
+    latency_factor = (trace.latency_seconds / float(max(1.0, norm["latency_seconds_per_point"]))) * float(norm["latency_penalty_per_unit"])
     cost_penalty = token_factor + latency_factor
     cost_efficiency_score = clamp_0_100(max(0.0, 100.0 - cost_penalty))
 

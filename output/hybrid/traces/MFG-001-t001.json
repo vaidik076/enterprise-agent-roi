@@ -1,0 +1,104 @@
+{
+  "task_id": "MFG-001-t001",
+  "trace": {
+    "task_id": "MFG-001-t001",
+    "resolved": false,
+    "retries": 0,
+    "token_usage": 26383,
+    "latency_seconds": 1427.2,
+    "human_intervention": true,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      }
+    ],
+    "raw_evidence_refs": [
+      "MFG-001-t001:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 28.0,
+    "retry_penalty": 100.0,
+    "cost_efficiency": 2.26,
+    "human_effort": 60.0,
+    "overall_score": 43.65,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "MFG-001-t001",
+    "ai_cost_per_execution_usd": 0.26383,
+    "annual_ai_cost_usd": 429.52,
+    "annual_human_cost_avoided_usd": 0.0,
+    "annual_operating_cost_usd": 38049.0,
+    "implementation_cost_usd": 130730.0,
+    "net_annual_benefit_usd": -38478.52,
+    "roi_percent": -29.43,
+    "payback_months": null,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 1628.0,
+      "implementation_cost": 130730.0,
+      "annual_operating_cost": 38049.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": false,
+      "retries": 0,
+      "token_usage": 26383,
+      "latency_seconds": 1427.2,
+      "human_intervention": true
+    }
+  },
+  "rca": {
+    "task_id": "MFG-001-t001",
+    "root_cause": "high_latency",
+    "confidence": 90.0,
+    "evidence": [
+      "trace.human_intervention == True",
+      "trace.latency_seconds == 1427.2 >= 900.0",
+      "overall_score == 43.65 < 50.0"
+    ],
+    "details": {
+      "reasons": [
+        "human_intervention",
+        "high_latency",
+        "low_overall_performance"
+      ],
+      "overall_score": 43.65
+    }
+  },
+  "owner": {
+    "mapped_name": "high_latency",
+    "owner": "Platform Engineering",
+    "contact": "platform-eng@example.com",
+    "priority": "Medium",
+    "rationale": "Platform performance issues; investigate infra or network bottlenecks."
+  },
+  "recommendation": {
+    "text": "Investigate platform and infra latency; profile long-running steps and consider async or batch processing. Owner: Platform Engineering.",
+    "priority": "High",
+    "expected_impact": "High impact on cost if resolved.",
+    "estimated_effort_hours": 10,
+    "confidence": 90.0
+  }
+}

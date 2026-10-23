@@ -1,0 +1,123 @@
+{
+  "task_id": "CSP-005-t009",
+  "trace": {
+    "task_id": "CSP-005-t009",
+    "resolved": true,
+    "retries": 3,
+    "token_usage": 111515,
+    "latency_seconds": 464.6,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "CSP-005-t009:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 71.0,
+    "retry_penalty": 55.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 94.0,
+    "overall_score": 58.2,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "CSP-005-t009",
+    "ai_cost_per_execution_usd": 1.11515,
+    "annual_ai_cost_usd": 2481.21,
+    "annual_human_cost_avoided_usd": 111250.0,
+    "annual_operating_cost_usd": 11680.0,
+    "implementation_cost_usd": 82170.0,
+    "net_annual_benefit_usd": 97088.79,
+    "roi_percent": 118.16,
+    "payback_months": 10.16,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2225.0,
+      "implementation_cost": 82170.0,
+      "annual_operating_cost": 11680.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 3,
+      "token_usage": 111515,
+      "latency_seconds": 464.6,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "CSP-005-t009",
+    "root_cause": "excessive_retries",
+    "confidence": 60.0,
+    "evidence": [
+      "trace.retries == 3 >= 3",
+      "trace.token_usage == 111515 >= 100000"
+    ],
+    "details": {
+      "reasons": [
+        "excessive_retries",
+        "high_token_consumption"
+      ],
+      "overall_score": 58.2
+    }
+  },
+  "owner": {
+    "mapped_name": "excessive_retries",
+    "owner": "AI Engineering",
+    "contact": "ai-eng@example.com",
+    "priority": "High",
+    "rationale": "Agent instability or brittle integrations \u2014 needs AI model/automation engineering."
+  },
+  "recommendation": {
+    "text": "Investigate retry causes (timeouts, rate limits, brittle integrations). Add backoff/retry guards and reduce unnecessary retries. Owner: AI Engineering.",
+    "priority": "High",
+    "expected_impact": "High \u2014 reducing retries improves reliability and cost efficiency.",
+    "estimated_effort_hours": 12,
+    "confidence": 60.0
+  }
+}

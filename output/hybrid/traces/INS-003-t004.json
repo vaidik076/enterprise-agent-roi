@@ -1,0 +1,109 @@
+{
+  "task_id": "INS-003-t004",
+  "trace": {
+    "task_id": "INS-003-t004",
+    "resolved": true,
+    "retries": 1,
+    "token_usage": 87152,
+    "latency_seconds": 1264.9,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "INS-003-t004:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 87.0,
+    "retry_penalty": 85.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 98.0,
+    "overall_score": 71.4,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "INS-003-t004",
+    "ai_cost_per_execution_usd": 0.87152,
+    "annual_ai_cost_usd": 2978.86,
+    "annual_human_cost_avoided_usd": 170900.0,
+    "annual_operating_cost_usd": 75743.0,
+    "implementation_cost_usd": 279462.0,
+    "net_annual_benefit_usd": 92178.14,
+    "roi_percent": 32.98,
+    "payback_months": 36.38,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 3418.0,
+      "implementation_cost": 279462.0,
+      "annual_operating_cost": 75743.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 1,
+      "token_usage": 87152,
+      "latency_seconds": 1264.9,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "INS-003-t004",
+    "root_cause": "high_latency",
+    "confidence": 40.0,
+    "evidence": [
+      "trace.latency_seconds == 1264.9 >= 900.0"
+    ],
+    "details": {
+      "reasons": [
+        "high_latency"
+      ],
+      "overall_score": 71.4
+    }
+  },
+  "owner": {
+    "mapped_name": "high_latency",
+    "owner": "Platform Engineering",
+    "contact": "platform-eng@example.com",
+    "priority": "Medium",
+    "rationale": "Platform performance issues; investigate infra or network bottlenecks."
+  },
+  "recommendation": {
+    "text": "Investigate platform and infra latency; profile long-running steps and consider async or batch processing. Owner: Platform Engineering.",
+    "priority": "Medium",
+    "expected_impact": "Medium \u2014 improved responsiveness and potential cost reductions.",
+    "estimated_effort_hours": 10,
+    "confidence": 40.0
+  }
+}

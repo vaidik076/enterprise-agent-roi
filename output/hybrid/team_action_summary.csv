@@ -1,0 +1,6 @@
+team,problem_runs,share_of_all_problems,main_causes,most_affected_agents
+FinOps,151,0.25,high_token_consumption (151),Cloud Cost Optimizer (5); ETL Monitoring Agent (5); Performance Review Agent (4)
+QA Engineering,144,0.239,test_failure_loop (144),Risk Assessment Agent (4); KYC Verification Agent (4); Claims Processing Agent (4)
+Dev Team,120,0.199,human_intervention (120),Shelf Monitoring Agent (5); Warehouse Assistant (4); Invoice Processing Agent (3)
+AI Engineering,107,0.177,excessive_retries (106); low_overall_performance (1),Resume Screening Agent (4); Patch Management Agent (4); ETL Monitoring Agent (4)
+Platform Engineering,81,0.134,high_latency (79); unknown_underperformance (2),Exam Evaluation Agent (4); SEO Analysis Agent (3); Ticket Resolution Agent (3)

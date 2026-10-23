@@ -1,0 +1,113 @@
+{
+  "task_id": "SCM-002-t004",
+  "trace": {
+    "task_id": "SCM-002-t004",
+    "resolved": true,
+    "retries": 2,
+    "token_usage": 93736,
+    "latency_seconds": 586.0,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest"
+      }
+    ],
+    "raw_evidence_refs": [
+      "SCM-002-t004:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 79.0,
+    "retry_penalty": 70.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 96.0,
+    "overall_score": 64.8,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "SCM-002-t004",
+    "ai_cost_per_execution_usd": 0.93736,
+    "annual_ai_cost_usd": 1919.71,
+    "annual_human_cost_avoided_usd": 102400.0,
+    "annual_operating_cost_usd": 31544.0,
+    "implementation_cost_usd": 169569.0,
+    "net_annual_benefit_usd": 68936.29,
+    "roi_percent": 40.65,
+    "payback_months": 29.52,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2048.0,
+      "implementation_cost": 169569.0,
+      "annual_operating_cost": 31544.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": true,
+      "retries": 2,
+      "token_usage": 93736,
+      "latency_seconds": 586.0,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "SCM-002-t004",
+    "root_cause": "success-with-warnings",
+    "confidence": 40.0,
+    "evidence": [
+      "resolved but with warnings (retries/token/latency)"
+    ],
+    "details": {
+      "reasons": [],
+      "overall_score": 64.8
+    }
+  },
+  "owner": {
+    "mapped_name": "success-with-warnings",
+    "owner": "Platform Engineering",
+    "contact": "platform-eng@example.com",
+    "priority": "Medium",
+    "rationale": "Default owner for unmapped issues."
+  },
+  "recommendation": {
+    "text": "Investigate root cause 'success-with-warnings'. Owner: Platform Engineering.",
+    "priority": "Medium",
+    "expected_impact": "Unknown \u2014 investigation required.",
+    "estimated_effort_hours": 8,
+    "confidence": 40.0
+  }
+}

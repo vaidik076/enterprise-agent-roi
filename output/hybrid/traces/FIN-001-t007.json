@@ -1,0 +1,116 @@
+{
+  "task_id": "FIN-001-t007",
+  "trace": {
+    "task_id": "FIN-001-t007",
+    "resolved": false,
+    "retries": 4,
+    "token_usage": 156577,
+    "latency_seconds": 720.8,
+    "human_intervention": false,
+    "tool_calls": [
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      },
+      {
+        "name": "edit_file"
+      }
+    ],
+    "raw_evidence_refs": [
+      "FIN-001-t007:synthetic"
+    ],
+    "first_timestamp": null,
+    "last_timestamp": null
+  },
+  "scores": {
+    "reliability": 8.0,
+    "retry_penalty": 40.0,
+    "cost_efficiency": 0.0,
+    "human_effort": 92.0,
+    "overall_score": 29.6,
+    "config_used": {
+      "weights": {
+        "reliability": 0.4,
+        "retry_penalty": 0.2,
+        "cost_efficiency": 0.2,
+        "human_effort": 0.2
+      },
+      "norm": {
+        "tokens_per_point": 1000,
+        "latency_seconds_per_point": 60.0,
+        "token_penalty_per_unit": 1.0,
+        "latency_penalty_per_unit": 3.0,
+        "retry_penalty_per_retry": 15
+      }
+    }
+  },
+  "roi": {
+    "trace_task_id": "FIN-001-t007",
+    "ai_cost_per_execution_usd": 1.56577,
+    "annual_ai_cost_usd": 4326.22,
+    "annual_human_cost_avoided_usd": 0.0,
+    "annual_operating_cost_usd": 10409.0,
+    "implementation_cost_usd": 57296.0,
+    "net_annual_benefit_usd": -14735.22,
+    "roi_percent": -25.72,
+    "payback_months": null,
+    "assumptions_used": {
+      "token_price_per_1k": 0.01,
+      "dev_hourly_rate": 50.0,
+      "hours_saved_per_success": 1.0,
+      "executions_per_year": 2763.0,
+      "implementation_cost": 57296.0,
+      "annual_operating_cost": 10409.0,
+      "compute_hourly_cost": 0.0,
+      "review_hours_per_task": 0.15,
+      "rework_hours_per_failure": 0.5
+    },
+    "trace_summary": {
+      "resolved": false,
+      "retries": 4,
+      "token_usage": 156577,
+      "latency_seconds": 720.8,
+      "human_intervention": false
+    }
+  },
+  "rca": {
+    "task_id": "FIN-001-t007",
+    "root_cause": "excessive_retries",
+    "confidence": 90.0,
+    "evidence": [
+      "trace.retries == 4 >= 3",
+      "trace.token_usage == 156577 >= 100000",
+      "overall_score == 29.6 < 50.0"
+    ],
+    "details": {
+      "reasons": [
+        "excessive_retries",
+        "high_token_consumption",
+        "low_overall_performance"
+      ],
+      "overall_score": 29.6
+    }
+  },
+  "owner": {
+    "mapped_name": "excessive_retries",
+    "owner": "AI Engineering",
+    "contact": "ai-eng@example.com",
+    "priority": "High",
+    "rationale": "Agent instability or brittle integrations \u2014 needs AI model/automation engineering."
+  },
+  "recommendation": {
+    "text": "Investigate retry causes (timeouts, rate limits, brittle integrations). Add backoff/retry guards and reduce unnecessary retries. Owner: AI Engineering.",
+    "priority": "High",
+    "expected_impact": "High \u2014 reducing retries improves reliability and cost efficiency.",
+    "estimated_effort_hours": 12,
+    "confidence": 90.0
+  }
+}
